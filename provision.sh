@@ -314,9 +314,9 @@ echo "==> PHP ${PHP_VERSION} y extensiones"
 # snmp: con lo que el ERP lee los equipos de red y las potencias opticas de
 # las OLT. **Faltaba**, y sin ella no se puede preguntar nada: el monitoreo
 # decia «el equipo no responde por SNMP» en toda instalacion correcta, con
-# el BRAS contestando al ping a 0,4 ms. Le paso a TELECOMTV el 20/10/2026 y
-# aqui no se veia porque en erpradius estaba puesta a mano — la peor forma
-# de un defecto, funciona donde se prueba.
+# el BRAS contestando al ping a 0,4 ms. Le paso a un ISP en marcha el
+# 20/10/2026 y aqui no se veia porque en erpradius estaba puesta a mano —
+# la peor forma de un defecto, funciona donde se prueba.
 #
 # **soap NO se instala**, y no es un olvido: el ERP habla con el SRI con un
 # POST y un sobre escrito a mano, a proposito —lo explica
@@ -972,10 +972,10 @@ fi
 # cosa.
 #
 # ── Y por que ya no esta escrito aqui ───────────────────────────────
-# Porque esto corre UNA sola vez. La instalacion de TELECOMTV es de
-# septiembre, asi que este bloque no lo ejecuto nunca y su chat en vivo
-# siguio mudo hasta el 20/10/2026 — con el arreglo escrito y publicado
-# desde hacia una semana. Lo mismo que paso con los paquetes del sistema.
+# Porque esto corre UNA sola vez. Hay instalaciones de septiembre, asi que
+# este bloque no lo ejecutaron nunca y su chat en vivo siguio mudo hasta el
+# 20/10/2026 — con el arreglo escrito y publicado desde hacia una semana.
+# Lo mismo que paso con los paquetes del sistema.
 #
 # Ahora vive en `configurar-reverb.sh` y lo llama tambien `deploy.sh`, que
 # es lo unico que alcanza a una instalacion que ya existe. Se le pasan el
