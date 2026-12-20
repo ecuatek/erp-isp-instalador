@@ -668,6 +668,7 @@ fi
 
 ln -sf "$SITIO" /etc/nginx/sites-enabled/erp-isp
 rm -f /etc/nginx/sites-enabled/default
+
 nginx -t && systemctl reload nginx
 
 # ── Servicios de la aplicacion ────────────────────────────────────────
@@ -1023,6 +1024,25 @@ fi
 
 # ── FreeRADIUS ────────────────────────────────────────────────────────
 # Despues del despliegue, porque lee del `.env`.
+
+# ── El registro de nginx con los tiempos ─────────────────────────────
+#
+# Va AQUI y no donde se escribe el sitio, porque este guion vive en el
+# repositorio y el repositorio se clona DESPUES de configurar nginx: el
+# sitio no puede nombrar un formato cuyo archivo todavia no existe — eso
+# es un nginx que no valida y un instalador que se para.
+#
+# Y vive en su propio guion porque hay que poder llevarselo a quien ya
+# esta instalado: `provision.sh` corre una vez y no reescribe el sitio si
+# ya esta. Lo pide `sistema:requisitos` en cada despliegue.
+#
+# No corta la instalacion si falla: el ERP funciona igual sin anotar los
+# tiempos, y dejar a un ISP sin instalar por una linea de registro seria
+# un precio que no se corresponde.
+bash "$APP_DIR/deploy/configurar-nginx.sh" || {
+    echo "!!! El registro de nginx no quedo con los tiempos. El ERP funciona,"
+    echo "    pero ante un reclamo de lentitud no habra con que responder."
+}
 
 bash "$APP_DIR/deploy/configurar-freeradius.sh"
 
